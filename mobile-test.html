@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Menu Test - DriveEase</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { padding-top: 80px; }
+    .test-section { padding: 40px; background: #0f172a; margin: 20px; border-radius: 12px; }
+    .test-info { color: #00EDDF; font-size: 14px; margin: 10px 0; }
+    code { background: #1f2937; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="img/stackly-logo.webp" alt="Stackly Logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-outline">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <div class="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="login.html" class="nav-link">Log In</a>
+    <a href="signup.html" class="nav-link">Sign Up</a>
+    <div class="mobile-close">&times;</div>
+  </div>
+
+  <!-- Test Content -->
+  <section class="test-section">
+    <h1>Mobile Menu Test</h1>
+    <div class="test-info">✓ Navigation bar loaded</div>
+    <div class="test-info">✓ Mobile menu element present</div>
+    <div class="test-info">
+      <strong>Instructions:</strong><br>
+      1. On mobile: Tap the hamburger menu (top right)<br>
+      2. The menu should slide in from the sides<br>
+      3. Tap any link to close the menu<br>
+      4. Tap the X button to close the menu
+    </div>
+    <div class="test-info" style="margin-top: 20px; padding: 15px; background: rgba(0, 237, 223,0.1); border-left: 3px solid #00EDDF;">
+      <strong>Debug Info:</strong><br>
+      Viewport Width: <span id="vpWidth">--</span>px<br>
+      Nav Toggle Visible: <span id="navToggleVis">--</span><br>
+      Mobile Menu Present: <span id="mobileMenuVis">--</span>
+    </div>
+  </section>
+
+  <script>
+    // Debug info
+    function updateDebugInfo() {
+      document.getElementById('vpWidth').textContent = window.innerWidth;
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.querySelector('.mobile-menu');
+      document.getElementById('navToggleVis').textContent = toggle ? getComputedStyle(toggle).display : 'not found';
+      document.getElementById('mobileMenuVis').textContent = menu ? 'present' : 'not found';
+    }
+    
+    updateDebugInfo();
+    window.addEventListener('resize', updateDebugInfo);
+
+    // Simple mobile menu handler without GSAP
+    function initMobileMenu() {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.querySelector('.mobile-menu');
+      const close = document.querySelector('.mobile-close');
+      
+      if (!toggle || !menu) {
+        console.error('Mobile menu elements not found!', { toggle, menu });
+        return;
+      }
+      
+      console.log('✓ Mobile menu initialized');
+      
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        console.log('Toggle clicked, menu:', menu.classList.contains('open') ? 'closing' : 'opening');
+        menu.classList.add('open');
+        toggle.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      const closeMenu = () => {
+        console.log('Menu closing');
+        menu.classList.remove('open');
+        toggle.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+      
+      if (close) {
+        close.addEventListener('click', closeMenu);
+      }
+      
+      menu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', closeMenu);
+      });
+      
+      // Close on outside click
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+          closeMenu();
+        }
+      });
+    }
+    
+    initMobileMenu();
+  </script>
+</body>
+</html>

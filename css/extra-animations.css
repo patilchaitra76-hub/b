@@ -1,0 +1,47 @@
+/* Extra micro-animations and interaction styles */
+
+/* Button ripple */
+.btn { position: relative; overflow: hidden; }
+.btn .ripple { position: absolute; width: 16px; height: 16px; background: rgba(255,255,255,0.18); border-radius: 50%; transform: translate(-50%, -50%) scale(0); pointer-events: none; animation: ripple 600ms ease-out; }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(12); opacity: 0; } }
+
+/* Subtle icon motion inside buttons */
+.btn .btn-ico { display:inline-block; transition: transform 0.35s ease; }
+.btn:hover .btn-ico { transform: translateX(6px) rotate(6deg); }
+
+/* Shimmer for primary buttons */
+.btn-primary.shiny::after {
+  content: '';
+  position: absolute; left: -50%; top: 0; width: 50%; height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06), rgba(255,255,255,0.12));
+  transform: skewX(-20deg);
+  animation: shine 2.2s linear infinite;
+  pointer-events: none;
+}
+@keyframes shine { 0% { left: -50%; } 100% { left: 150%; } }
+
+/* Tilt effect for cards */
+.tilt-card { transform-style: preserve-3d; transition: transform 0.25s ease-out; will-change: transform; }
+.tilt-card .card-inner { transform-origin: center; }
+
+/* Soft glow on hover */
+.glow-hover:hover { box-shadow: 0 20px 60px rgba(0, 237, 223, 0.14); transform: translateY(-6px); }
+
+/* Floating accent for small icons */
+.float-small { animation: float 6s ease-in-out infinite; }
+
+/* Decorative underline animation for nav links */
+.nav-links a::after { transition: transform 0.35s cubic-bezier(.2,.9,.2,1), opacity 0.35s; transform-origin: left center; }
+.nav-links a:hover::after { transform: scaleX(1); opacity: 1; }
+
+/* Entrance helpers */
+.fade-scale-up { opacity: 0; transform: translateY(18px) scale(0.98); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-scale-up.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Parallax helper for hero imagery */
+.parallax { transform: translateZ(0); will-change: transform; }
+
+/* accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn .ripple, .btn-primary.shiny::after, .tilt-card, .float-small { animation: none !important; transition: none !important; }
+}

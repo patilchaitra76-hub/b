@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { background: #1a1a1a; color: white; font-family: Arial; margin: 0; padding: 20px; }
+.nav { background: #333; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+.nav-item { display: inline-block; padding: 10px 15px; background: #555; color: white; cursor: pointer; margin: 5px; border-radius: 5px; }
+.nav-item.active { background: linear-gradient(90deg, #06b6d4, #a855f7); }
+.section-content { display: none; padding: 20px; background: #222; border-radius: 5px; margin-top: 20px; }
+.section-content h2 { color: #06b6d4; }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="nav-item active" onclick="showSection(event, 'bookings')"><span>📋</span> Bookings</div>
+  <div class="nav-item" onclick="showSection(event, 'profile')"><span>👤</span> Profile</div>
+  <div class="nav-item" onclick="showSection(event, 'settings')"><span>⚙️</span> Settings</div>
+</div>
+
+<div id="bookings-section" class="section-content">
+  <h2>Bookings Section</h2>
+  <p>This is the bookings content</p>
+</div>
+
+<div id="profile-section" class="section-content" style="display:none;">
+  <h2>Profile Section</h2>
+  <p>This is the profile content</p>
+</div>
+
+<div id="settings-section" class="section-content" style="display:none;">
+  <h2>Settings Section</h2>
+  <p>This is the settings content</p>
+</div>
+
+<script>
+function showSection(evt, section){
+  console.log("showSection called with section:", section);
+  const sections = document.querySelectorAll('.section-content');
+  console.log("Found sections:", sections.length);
+  sections.forEach(s => s.style.display = 'none');
+  
+  const selectedSection = document.getElementById(section + '-section');
+  console.log("Selected section:", selectedSection);
+  if(selectedSection) selectedSection.style.display = 'block';
+  
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => item.classList.remove('active'));
+  
+  let clickedNav = evt.target;
+  while(clickedNav && !clickedNav.classList.contains('nav-item')) {
+    clickedNav = clickedNav.parentElement;
+  }
+  if(clickedNav) clickedNav.classList.add('active');
+}
+</script>
+</body>
+</html>

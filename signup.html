@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - DriveEase</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Auth page overrides for proper centering and logo spacing */
+    .auth-header .logo {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .auth-header .logo img {
+      height: 80px;
+      width: auto;
+    }
+    .auth-header h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+    .auth-header p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    .auth-container {
+      max-width: 520px;
+    }
+    .social-login {
+      display: flex;
+      gap: 15px;
+    }
+    .social-login .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .form-options {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .form-options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .form-options a {
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+    .error-message {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+    .error-message.show {
+      display: block;
+    }
+    .name-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Auth Section -->
+  <section class="auth-page">
+    <div class="auth-container">
+      <a href="javascript:history.back()" class="back-btn" title="Go back">Back</a>
+      <div class="auth-header">
+        <a href="index.html" class="logo">
+          <img src="img/stackly-logo.webp" alt="Stackly Logo">
+        </a>
+        <h2>Create Account</h2>
+        <p>Join DriveEase and start your journey today</p>
+      </div>
+
+      <form class="auth-form" id="signupForm">
+        <div class="name-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="s-firstname" placeholder="John">
+            <div class="error-message" id="s-firstname-err"></div>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="s-lastname" placeholder="Doe">
+            <div class="error-message" id="s-lastname-err"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="s-email" placeholder="john@example.com">
+          <div class="error-message" id="s-email-err"></div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="s-phone" placeholder="(555) 123-4567">
+          <div class="error-message" id="s-phone-err"></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="s-password" placeholder="Create a strong password">
+          <div class="password-requirements">
+            <h5>Password Requirements:</h5>
+            <div class="req" id="pw-len">✗ At least 8 characters</div>
+            <div class="req" id="pw-upper">✗ At least 1 uppercase letter</div>
+            <div class="req" id="pw-lower">✗ At least 1 lowercase letter</div>
+            <div class="req" id="pw-num">✗ At least 1 number</div>
+            <div class="req" id="pw-special">✗ At least 1 special character</div>
+          </div>
+          <div class="error-message" id="s-pw-err"></div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="s-confirm" placeholder="Confirm your password">
+          <div class="error-message" id="s-confirm-err"></div>
+        </div>
+        <div class="form-options">
+          <label>
+            <input type="checkbox" id="s-terms"> I agree to the <a href="Error.html">Terms of Service</a> and <a href="Error.html">Privacy Policy</a>
+          </label>
+        </div>
+        <div class="error-message" id="s-terms-err" style="margin-bottom: 15px;"></div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>or sign up with</span>
+      </div>
+
+      <div class="social-login">
+        <a href="Error.html" class="social-btn" style="text-decoration: none; flex: 1;">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google
+        </a>
+        <a href="Error.html" class="social-btn" style="text-decoration: none; flex: 1;">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/><path d="M16.671 15.542l-.532-3.469h-3.328v-2.25c0-.949.465-1.874 1.956-1.874h1.514V5.004s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.673H7.078v3.469h3.048v8.385a12.043 12.043 0 003.749 0v-8.385h2.796z" fill="#ffffff"/></svg> Facebook
+        </a>
+      </div>
+
+      <div class="auth-footer" style="margin-bottom: 20px;">
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+      
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Helper functions
+    function showErr(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+    function clearErr(id) {
+      const el = document.getElementById(id);
+      el.textContent = '';
+      el.classList.remove('show');
+    }
+    function setFieldState(input, isValid) {
+      input.classList.toggle('error', !isValid);
+      input.classList.toggle('valid', isValid);
+    }
+
+    // Password validation live check
+    document.getElementById('s-password').addEventListener('input', function() {
+      const pw = this.value;
+      const checks = {
+        len: pw.length >= 8,
+        upper: /[A-Z]/.test(pw),
+        lower: /[a-z]/.test(pw),
+        num: /[0-9]/.test(pw),
+        special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pw)
+      };
+
+      Object.keys(checks).forEach(key => {
+        const el = document.getElementById('pw-' + key);
+        el.classList.toggle('ok', checks[key]);
+        el.classList.toggle('fail', !checks[key]);
+        el.innerHTML = (checks[key] ? '✓' : '✗') + ' ' + el.innerHTML.slice(2);
+      });
+
+      const allValid = Object.values(checks).every(v => v);
+      if (!pw) clearErr('s-pw-err');
+      else if (!allValid) showErr('s-pw-err', 'Please meet all password requirements');
+      else clearErr('s-pw-err');
+
+      // Also check confirm password if filled
+      const confirm = document.getElementById('s-confirm');
+      if (confirm.value) {
+        validateConfirm();
+      }
+    });
+
+    // Validate name (only alphabetic characters)
+    function validateName(fieldId, errId, fieldName) {
+      const el = document.getElementById(fieldId);
+      const value = el.value.trim();
+      if (!value) {
+        showErr(errId, 'Please enter your ' + fieldName + '.');
+        setFieldState(el, false);
+        return false;
+      }
+      if (!/^[a-zA-Z\s]*$/.test(value)) {
+        showErr(errId, 'Name must contain alphabets only. Numbers and special characters are not allowed.');
+        setFieldState(el, false);
+        return false;
+      }
+      clearErr(errId);
+      setFieldState(el, true);
+      return true;
+    }
+
+    // Validate email
+    function validateEmail() {
+      const el = document.getElementById('s-email');
+      const value = el.value.trim();
+      if (!value) {
+        showErr('s-email-err', 'Please enter your email address.');
+        setFieldState(el, false);
+        return false;
+      }
+      const regex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9\-]+(\.[a-zA-Z0-9\-]+)*\.[a-zA-Z]{2,}$/;
+      if (!regex.test(value)) {
+        showErr('s-email-err', 'Please enter a valid email address.');
+        setFieldState(el, false);
+        return false;
+      }
+      clearErr('s-email-err');
+      setFieldState(el, true);
+      return true;
+    }
+
+    // Validate phone - only numeric, max 10 digits
+    function validatePhone() {
+      const el = document.getElementById('s-phone');
+      // Remove any non-numeric characters
+      let value = el.value.replace(/\D/g, '');
+      // Limit to 10 digits
+      if (value.length > 10) {
+        value = value.slice(0, 10);
+      }
+      el.value = value;
+      
+      if (!value) {
+        showErr('s-phone-err', 'Please enter your phone number.');
+        setFieldState(el, false);
+        return false;
+      }
+      if (value.length !== 10) {
+        showErr('s-phone-err', 'Phone number must be exactly 10 digits.');
+        setFieldState(el, false);
+        return false;
+      }
+      clearErr('s-phone-err');
+      setFieldState(el, true);
+      return true;
+    }
+
+    // Validate confirm password
+    function validateConfirm() {
+      const el = document.getElementById('s-confirm');
+      const password = document.getElementById('s-password').value;
+      if (!el.value) {
+        showErr('s-confirm-err', 'Please confirm your password.');
+        setFieldState(el, false);
+        return false;
+      }
+      if (el.value !== password) {
+        showErr('s-confirm-err', 'Passwords do not match.');
+        setFieldState(el, false);
+        return false;
+      }
+      clearErr('s-confirm-err');
+      setFieldState(el, true);
+      return true;
+    }
+
+    // Check password validity
+    function isPasswordValid() {
+      const pw = document.getElementById('s-password').value;
+      return pw.length >= 8 &&
+             /[A-Z]/.test(pw) &&
+             /[a-z]/.test(pw) &&
+             /[0-9]/.test(pw) &&
+             /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pw);
+    }
+
+    // Form submit
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Validate fields
+      if (!validateName('s-firstname', 's-firstname-err', 'first name')) valid = false;
+      if (!validateName('s-lastname', 's-lastname-err', 'last name')) valid = false;
+      if (!validateEmail()) valid = false;
+      if (!validatePhone()) valid = false;
+
+      // Check password
+      if (!document.getElementById('s-password').value) {
+        showErr('s-pw-err', 'Please create a password.');
+        setFieldState(document.getElementById('s-password'), false);
+        valid = false;
+      } else if (!isPasswordValid()) {
+        showErr('s-pw-err', 'Please meet all password requirements');
+        valid = false;
+      }
+
+      if (!validateConfirm()) valid = false;
+
+      // Check terms
+      const terms = document.getElementById('s-terms');
+      if (!terms.checked) {
+        showErr('s-terms-err', 'You must agree to the Terms of Service and Privacy Policy.');
+        valid = false;
+      } else {
+        clearErr('s-terms-err');
+      }
+
+      if (valid) {
+        const fname = document.getElementById('s-firstname').value.trim();
+        const lname = document.getElementById('s-lastname').value.trim();
+        const email = document.getElementById('s-email').value.trim();
+        
+        sessionStorage.setItem('apexdrive_user', JSON.stringify({
+          name: fname + ' ' + lname,
+          email: email,
+          role: 'user'
+        }));
+        
+        window.location.href = 'login.html';
+      }
+    });
+
+    // Attach event listeners for real-time validation
+    document.getElementById('s-firstname').addEventListener('input', function() {
+      this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+      validateName('s-firstname', 's-firstname-err', 'first name');
+    });
+    document.getElementById('s-lastname').addEventListener('input', function() {
+      this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+      validateName('s-lastname', 's-lastname-err', 'last name');
+    });
+    document.getElementById('s-email').addEventListener('input', validateEmail);
+    document.getElementById('s-phone').addEventListener('input', validatePhone);
+    document.getElementById('s-confirm').addEventListener('input', validateConfirm);
+  </script>
+</body>
+</html>
+
+

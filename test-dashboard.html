@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #1a1a1a; color: white; }
+.nav { display: flex; gap: 10px; padding: 20px; background: #333; }
+.nav button { padding: 10px 20px; background: #555; color: white; border: none; cursor: pointer; border-radius: 5px; }
+.nav button.active { background: #0f9; }
+.content { padding: 20px; }
+.section { display: none; padding: 20px; background: #222; border-radius: 5px; }
+.section.show { display: block; }
+h2 { color: #0f9; }
+</style>
+</head>
+<body>
+<div class="nav" id="nav">
+  <button class="active" onclick="showSection(0)">Section 1</button>
+  <button onclick="showSection(1)">Section 2</button>
+  <button onclick="showSection(2)">Section 3</button>
+</div>
+
+<div class="content">
+  <div class="section show" id="section-0">
+    <h2>Section 1</h2>
+    <p>This is section 1 content</p>
+  </div>
+  <div class="section" id="section-1">
+    <h2>Section 2</h2>
+    <p>This is section 2 content</p>
+  </div>
+  <div class="section" id="section-2">
+    <h2>Section 3</h2>
+    <p>This is section 3 content</p>
+  </div>
+</div>
+
+<script>
+function showSection(index) {
+  const sections = document.querySelectorAll('.section');
+  const buttons = document.querySelectorAll('.nav button');
+  
+  sections.forEach(s => s.classList.remove('show'));
+  buttons.forEach(b => b.classList.remove('active'));
+  
+  document.getElementById('section-' + index).classList.add('show');
+  document.querySelectorAll('.nav button')[index].classList.add('active');
+}
+</script>
+</body>
+</html>

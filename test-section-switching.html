@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test - Section Switching</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  background: #1a1a1a; 
+  color: white; 
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+  padding: 20px 10px;
+  height: 100vh;
+  border-right: 1px solid rgba(30, 64, 175, 0.2);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+
+.nav-item:hover {
+  background: rgba(0, 237, 223, 0.1);
+  color: white;
+  border-color: rgba(30, 64, 175, 0.2);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #06b6d4, #a855f7);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+}
+
+.nav-icon { font-size: 17px; width: 22px; text-align: center; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: #1e40af; color: white; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
+
+.content-area {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.section-content {
+  animation: slideIn 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: #222;
+  border: 1px solid rgba(30, 64, 175, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  color: #06b6d4;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.status { padding: 8px 12px; background: #06b6d4; color: black; border-radius: 6px; font-weight: bold; display: inline-block; }
+
+.info-box { background: rgba(6, 182, 212, 0.1); padding: 15px; border-radius: 8px; border-left: 3px solid #06b6d4; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h3 style="margin-bottom: 20px; color: #06b6d4;">TEST MENU</h3>
+  
+  <div class="nav-item active" onclick="showSection(this, 'bookings')">
+    <span class="nav-icon">🚗</span>
+    <span>My Bookings</span>
+    <span class="nav-badge">2</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'favourites')">
+    <span class="nav-icon">⭐</span>
+    <span>Favourites</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'profile')">
+    <span class="nav-icon">👤</span>
+    <span>Profile</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'loyalty')">
+    <span class="nav-icon">🎁</span>
+    <span>Loyalty Points</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'notifications')">
+    <span class="nav-icon">🔔</span>
+    <span>Notifications</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'settings')">
+    <span class="nav-icon">⚙️</span>
+    <span>Settings</span>
+  </div>
+</div>
+
+<div class="content-area">
+  
+  <div id="bookings-section" class="section-content">
+    <div class="card">
+      <div class="card-title">📋 My Bookings</div>
+      <div class="info-box">This section displays your active bookings.</div>
+      <p><strong>Status:</strong> <span class="status">✓ WORKING</span></p>
+      <p style="margin-top: 20px; color: #aaa;">If you see this, the My Bookings button is working correctly!</p>
+    </div>
+  </div>
+  
+  <div id="favourites-section" class="section-content" style="display:none;">
+    <div class="card">
+      <div class="card-title">⭐ Favourites</div>
+      <div class="info-box">Your saved favorite vehicles appear here.</div>
+      <p><strong>Status:</strong> <span class="status">✓ WORKING</span></p>
+      <p style="margin-top: 20px; color: #aaa;">If you see this, the Favourites button is working correctly!</p>
+    </div>
+  </div>
+  
+  <div id="profile-section" class="section-content" style="display:none;">
+    <div class="card">
+      <div class="card-title">👤 Profile</div>
+      <div class="info-box">Your personal profile information is displayed here.</div>
+      <p><strong>Status:</strong> <span class="status">✓ WORKING</span></p>
+      <p style="margin-top: 20px; color: #aaa;">If you see this, the Profile button is working correctly!</p>
+    </div>
+  </div>
+  
+  <div id="loyalty-section" class="section-content" style="display:none;">
+    <div class="card">
+      <div class="card-title">🎁 Loyalty Points</div>
+      <div class="info-box">Check your loyalty points balance and history.</div>
+      <p><strong>Status:</strong> <span class="status">✓ WORKING</span></p>
+      <p style="margin-top: 20px; color: #aaa;">If you see this, the Loyalty Points button is working correctly!</p>
+    </div>
+  </div>
+  
+  <div id="notifications-section" class="section-content" style="display:none;">
+    <div class="card">
+      <div class="card-title">🔔 Notifications</div>
+      <div class="info-box">All your notifications and alerts are listed here.</div>
+      <p><strong>Status:</strong> <span class="status">✓ WORKING</span></p>
+      <p style="margin-top: 20px; color: #aaa;">If you see this, the Notifications button is working correctly!</p>
+    </div>
+  </div>
+  
+  <div id="settings-section" class="section-content" style="display:none;">
+    <div class="card">
+      <div class="card-title">⚙️ Settings</div>
+      <div class="info-box">Manage your account settings and preferences.</div>
+      <p><strong>Status:</strong> <span class="status">✓ WORKING</span></p>
+      <p style="margin-top: 20px; color: #aaa;">If you see this, the Settings button is working correctly!</p>
+    </div>
+  </div>
+  
+</div>
+
+<script>
+function showSection(element, section) {
+  console.log('%c✓ showSection called', 'color: green;', {element, section});
+  
+  // Get the nav-item element (in case we clicked a child)
+  let navElement = element;
+  if(!navElement.classList.contains('nav-item')) {
+    console.log('%c→ Finding closest nav-item...', 'color: cyan;');
+    navElement = element.closest('.nav-item');
+  }
+  console.log('%c→ navElement:', 'color: cyan;', navElement);
+  
+  // Hide all sections
+  const sections = document.querySelectorAll('.section-content');
+  console.log('%c→ Found', 'color: cyan;', sections.length, 'sections');
+  for(let i = 0; i < sections.length; i++) {
+    sections[i].style.display = 'none';
+  }
+  
+  // Show selected section
+  const selectedSection = document.getElementById(section + '-section');
+  console.log('%c→ Looking for section:', 'color: cyan;', section + '-section', 'found:', !!selectedSection);
+  if(selectedSection) {
+    selectedSection.style.display = 'block';
+    console.log('%c✓ Displayed section:', 'color: green;', section + '-section');
+  }
+  
+  // Update active nav item
+  const navItems = document.querySelectorAll('.nav-item');
+  for(let i = 0; i < navItems.length; i++) {
+    navItems[i].classList.remove('active');
+  }
+  
+  // Mark clicked nav item as active
+  if(navElement) {
+    navElement.classList.add('active');
+    console.log('%c✓ Active class added to nav item', 'color: green;');
+  }
+}
+
+console.log('%c🧪 TEST PAGE LOADED - Click any sidebar button', 'color: cyan; font-size: 14px; font-weight: bold;');
+console.log('%c📍 This is a standalone test to verify section switching works', 'color: cyan;');
+</script>
+
+</body>
+</html>

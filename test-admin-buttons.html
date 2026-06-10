@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1a1a1a; color: white; font-family: Arial; }
+.sidebar { width: 260px; background: #222; padding: 20px 0; float: left; height: 100vh; }
+.nav-item { padding: 12px 16px; margin: 2px 10px; border-radius: 8px; cursor: pointer; user-select: none; transition: all 0.3s; background: #333; color: #aaa; }
+.nav-item:hover { background: #444; color: white; }
+.nav-item.active { background: linear-gradient(90deg, #06b6d4, #a855f7); color: white; }
+.content { margin-left: 260px; padding: 40px; }
+.section-content { display: none; padding: 30px; background: #222; border-radius: 8px; }
+.section-content.show { display: block; animation: slideIn 0.3s; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-content h2 { color: #06b6d4; margin-bottom: 15px; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div style="padding: 15px; margin-bottom: 20px; border-bottom: 1px solid #444;">
+    <h3 style="font-size: 14px; color: #06b6d4;">ADMIN MENU</h3>
+  </div>
+  
+  <div class="nav-item active" onclick="showSection(this, 'bookings')">
+    <span style="font-size: 16px; margin-right: 8px;">🚗</span>
+    <span>My Bookings</span>
+    <span style="float: right; font-size: 11px; background: #017ADA; padding: 2px 6px; border-radius: 10px;">2</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'favourites')">
+    <span style="font-size: 16px; margin-right: 8px;">⭐</span>
+    <span>Favourites</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'profile')">
+    <span style="font-size: 16px; margin-right: 8px;">👤</span>
+    <span>Profile</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'loyalty')">
+    <span style="font-size: 16px; margin-right: 8px;">🎁</span>
+    <span>Loyalty Points</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'notifications')">
+    <span style="font-size: 16px; margin-right: 8px;">🔔</span>
+    <span>Notifications</span>
+  </div>
+  
+  <div class="nav-item" onclick="showSection(this, 'settings')">
+    <span style="font-size: 16px; margin-right: 8px;">⚙️</span>
+    <span>Settings</span>
+  </div>
+</div>
+
+<div class="content">
+  <div id="bookings-section" class="section-content show">
+    <h2>📋 My Bookings</h2>
+    <p>This is the bookings section. You have 2 active bookings.</p>
+  </div>
+  
+  <div id="favourites-section" class="section-content">
+    <h2>⭐ Favourites</h2>
+    <p>No favourite cars saved yet.</p>
+  </div>
+  
+  <div id="profile-section" class="section-content">
+    <h2>👤 Profile</h2>
+    <p>Admin User Profile Information</p>
+  </div>
+  
+  <div id="loyalty-section" class="section-content">
+    <h2>🎁 Loyalty Points</h2>
+    <p>You have 1,240 points. Next level: Platinum (2,000)</p>
+  </div>
+  
+  <div id="notifications-section" class="section-content">
+    <h2>🔔 Notifications</h2>
+    <p>You have 3 new notifications.</p>
+  </div>
+  
+  <div id="settings-section" class="section-content">
+    <h2>⚙️ Settings</h2>
+    <p>Manage your account settings here.</p>
+  </div>
+</div>
+
+<script>
+function showSection(element, section) {
+  console.log('Clicked element:', element);
+  console.log('Section:', section);
+  
+  // Get the nav-item element (in case we clicked a child)
+  let navElement = element;
+  if(!navElement.classList.contains('nav-item')) {
+    navElement = element.closest('.nav-item');
+  }
+  
+  console.log('Nav element found:', navElement);
+  
+  // Hide all sections
+  const sections = document.querySelectorAll('.section-content');
+  console.log('Found sections:', sections.length);
+  for(let i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('show');
+    sections[i].style.display = 'none';
+  }
+  
+  // Show selected section
+  const selectedSection = document.getElementById(section + '-section');
+  console.log('Selected section ID:', section + '-section');
+  console.log('Selected section element:', selectedSection);
+  if(selectedSection) {
+    selectedSection.style.display = 'block';
+    selectedSection.classList.add('show');
+    console.log('Section displayed!');
+  }
+  
+  // Update active nav item
+  const navItems = document.querySelectorAll('.nav-item');
+  for(let i = 0; i < navItems.length; i++) {
+    navItems[i].classList.remove('active');
+  }
+  
+  // Mark clicked nav item as active
+  if(navElement) {
+    navElement.classList.add('active');
+    console.log('Active class added to nav item');
+  }
+}
+
+// Test on load
+console.log('%c✓ Dashboard button test page loaded!', 'color: green; font-size: 14px;');
+</script>
+</body>
+</html>

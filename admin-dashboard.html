@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — DriveEase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+:root{
+  --primary:#017ADA;--primary-dark:#0059B3;--primary-light:#3EA2FF;
+  --accent:#00EDDF;--accent-light:#62FFF7;
+  --black:#020617;--dark:#0b0f19;--dark2:#0f172a;--dark3:#1e293b;
+  --white:#ffffff;--gray:#9ca3af;--gray-light:#e5e7eb;--border:rgba(1, 122, 218, 0.2);
+  --green:#22c55e;--red:#ef4444;--blue:#017ADA;--orange:#f97316;
+  --text-primary:#f8fafc;--text-secondary:#94a3b8;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Barlow',sans-serif;
+  --font-cond:'Barlow Condensed',sans-serif;
+  --sidebar-w:260px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:var(--font-body);background:radial-gradient(circle at top center, rgba(62, 162, 255,0.12) 0%, rgba(2,6,23,1) 70%);color:var(--white);}
+a{text-decoration:none;color:inherit;}
+.layout{display:flex;height:100vh;overflow:hidden;margin-left:var(--sidebar-w);}
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:linear-gradient(180deg, #111827 0%, #0f172a 100%);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:width 0.3s ease,transform 0.3s ease;position:fixed;top:0;left:0;height:100vh;z-index:50;overflow-y:auto;overflow-x:hidden;}
+.sidebar::-webkit-scrollbar{width:6px;}.sidebar::-webkit-scrollbar-track{background:transparent;}.sidebar::-webkit-scrollbar-thumb{background:rgba(0, 237, 223, 0.3);border-radius:3px;}.sidebar::-webkit-scrollbar-thumb:hover{background:rgba(0, 237, 223, 0.6);}
+.sidebar-top{padding-top:0;}
+.sidebar-logo{padding:18px 14px 16px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-display);font-size:1rem;font-weight:700;border-bottom:1px solid var(--border);text-decoration:none;color:var(--white);cursor:pointer;transition:opacity 0.2s;width:100%;flex-direction:column;}
+.sidebar-logo:hover{opacity:0.85;}
+.logo-icon{width:56px;height:56px;max-width:56px;aspect-ratio:1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent;border:2px solid var(--accent-light);padding:8px;}
+.sidebar-logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block;}.sidebar-logo-text{display:flex;flex-direction:column;line-height:1;font-size:0.85rem;letter-spacing:-0.3px;text-align:left;}.logo-brand-text{background:linear-gradient(90deg, var(--accent-light), var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800;font-size:0.95rem;letter-spacing:-0.5px;}
+.sidebar-user{padding:12px 14px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:rgba(0, 237, 223, 0.05);border-radius:0;margin:0;}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--white);flex-shrink:0;}
+.user-info-name{font-weight:600;font-size:0.85rem;color:var(--white);}
+.user-info-email{font-size:11px;color:var(--accent-light);letter-spacing:0.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
+.sidebar-nav{padding:6px 10px;flex:1;display:flex;flex-direction:column;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:0.85rem;font-weight:500;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.3s ease;margin-bottom:2px;border:1px solid transparent;}
+.nav-item:hover{background:rgba(0, 237, 223, 0.1);color:var(--white);border-color:var(--border);}
+.nav-item.active{background:linear-gradient(90deg, var(--accent-light), var(--primary-light));color:var(--white);border-color:transparent;box-shadow:0 4px 12px rgba(0, 237, 223, 0.25);}
+.nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--primary);color:var(--white);font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;}
+.sidebar-bottom{padding:10px;border-top:1px solid var(--border);margin-top:auto;}
+.logout-btn{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:rgba(255,255,255,0.6);font-family:var(--font-body);font-size:0.8rem;cursor:pointer;transition:all 0.25s;}
+.logout-btn:hover{color:var(--red);border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.06);}
+.sidebar-close{
+  display:none;
+  position:absolute;top:10px;right:14px;
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid rgba(1, 122, 218,0.25);
+  background:rgba(1, 122, 218,0.07);
+  align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  color:var(--gray);
+  z-index:10;
+  flex-shrink:0;
+}
+.sidebar-close:hover{
+  background:rgba(1, 122, 218,0.18);
+  border-color:var(--primary);
+  color:var(--primary);
+  transform:rotate(90deg) scale(1.1);
+}
+.hamburger{
+  display:none;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:9px;
+  cursor:pointer;
+  color:var(--white);
+  flex-direction:column;
+  gap:0;
+  width:40px;height:40px;
+  align-items:center;
+  justify-content:center;
+  position:fixed;
+  top:10px;
+  right:14px;
+  z-index:100;
+}
+.hamburger span{
+  width:28px;
+  height:3px;
+  background:var(--accent-light);
+  border-radius:2px;
+  transition:all 0.3s ease;
+  display:block;
+}
+.hamburger span:nth-child(1){ transform:translateY(-5px); }
+.hamburger span:nth-child(2){ transform:translateY(0); }
+.hamburger span:nth-child(3){ transform:translateY(5px); }
+.hamburger.is-open span:nth-child(1){ transform:translateY(0) rotate(45deg); }
+.hamburger.is-open span:nth-child(2){ opacity:0; transform:scaleX(0); }
+.hamburger.is-open span:nth-child(3){ transform:translateY(0) rotate(-45deg); }
+
+.sidebar-overlay{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:40;
+}
+.sidebar-overlay.open{
+  display:block;
+}
+@media(max-width:640px){
+  .sidebar-close{ display:flex; }
+  .sidebar-logo{ position:relative; padding-right:52px !important; }
+}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;background:linear-gradient(180deg, rgba(15,23,42,0.96), rgba(2,6,23,0.98));}
+.topbar{height:68px;flex-shrink:0;background:var(--dark);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;}
+.topbar-left{display:flex;align-items:center;gap:16px;}
+.topbar-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;}
+.topbar-title em{font-style:italic;color:var(--primary);}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.notif-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--white);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all 0.2s;}
+.notif-btn:hover{border-color:var(--primary);color:var(--primary);}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--primary);border:2px solid var(--dark);}
+.topbar-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--black);cursor:pointer;}
+.content{flex:1;overflow-y:auto;padding:32px;}
+.welcome-banner{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark3) 100%);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
+.welcome-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0, 237, 223,0.1),transparent 70%);}
+.welcome-text h2{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:6px;}
+.welcome-text h2 em{font-style:italic;color:var(--primary);}
+.welcome-text p{color:var(--gray);font-size:0.9rem;line-height:1.6;}
+.welcome-cta{padding:12px 28px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);font-family:var(--font-cond);font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:none;transition:all 0.3s;flex-shrink:0;}
+.welcome-cta:hover{box-shadow:0 6px 24px rgba(1, 122, 218,0.35);transform:translateY(-2px);}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+.stat-card{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:22px;transition:all 0.3s;}
+.stat-card:hover{border-color:var(--primary);transform:translateY(-3px);}
+.stat-label-top{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.stat-value{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--primary);line-height:1;}
+.stat-sub{font-size:11px;color:var(--gray);margin-top:6px;}
+.stat-icon-row{display:flex;align-items:flex-start;justify-content:space-between;}
+.stat-icon{font-size:24px;opacity:0.6;}
+.grid-2{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin-bottom:28px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.card-header{padding:20px 24px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.card-title{font-family:var(--font-display);font-size:1rem;font-weight:700;}
+.card-title em{font-style:italic;color:var(--primary);}
+.card-link{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;}
+.card-body{padding:20px 24px;}
+.booking-table{width:100%;border-collapse:collapse;}
+.booking-table th{font-family:var(--font-cond);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-align:left;padding:0 0 12px;border-bottom:1px solid var(--border);}
+.booking-table td{padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.88rem;vertical-align:middle;}
+.booking-table tr:last-child td{border-bottom:none;}
+.car-thumb{width:52px;height:36px;border-radius:6px;object-fit:cover;margin-right:12px;vertical-align:middle;}
+.car-name{font-weight:600;font-size:0.9rem;}
+.car-type{font-size:11px;color:var(--gray);margin-top:2px;}
+.status-pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.status-active{background:rgba(34,197,94,0.15);color:var(--green);}
+.status-pending{background:rgba(1, 122, 218,0.15);color:var(--primary);}
+.status-done{background:rgba(156,163,175,0.15);color:var(--gray);}
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.action-btn{padding:16px;border-radius:10px;border:1px solid var(--border);background:var(--dark3);cursor:pointer;transition:all 0.25s;text-align:center;}
+.action-btn:hover{border-color:var(--primary);background:rgba(1, 122, 218,0.07);}
+.action-icon{font-size:24px;margin-bottom:8px;}
+.action-label{font-size:12px;font-weight:600;color:rgba(255,255,255,0.75);}
+.loyalty-bar-wrap{margin:14px 0;}
+.loyalty-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:6px;}
+.loyalty-bar{height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;}
+.loyalty-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-dark));border-radius:3px;width:62%;}
+.points-big{font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--primary);}
+.points-label{font-size:12px;color:var(--gray);margin-top:2px;}
+.upcoming-card{background:var(--dark3);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.upcoming-img{height:110px;overflow:hidden;}
+.upcoming-img img{width:100%;height:100%;object-fit:cover;}
+.upcoming-info{padding:14px;}
+.upcoming-car{font-family:var(--font-display);font-size:0.95rem;font-weight:700;margin-bottom:4px;}
+.upcoming-date{font-size:11px;color:var(--primary);letter-spacing:1px;text-transform:uppercase;}
+.upcoming-days{font-size:11px;color:var(--gray);margin-top:4px;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+@media(max-width:1400px){.stat-value{font-size:1.7rem;}}
+@media(max-width:1280px){:root{--sidebar-w:220px;}.stats-row{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:1fr 1fr;}.content{padding:24px;}}
+@media(max-width:1024px){:root{--sidebar-w:200px;}.grid-2{grid-template-columns:1fr;}.content{padding:20px;}.welcome-banner{padding:22px 24px;}.stat-card{padding:16px;}}
+@media(max-width:900px){:root{--sidebar-w:72px;}.sidebar{width:var(--sidebar-w);}.sidebar-logo span,.user-info,.nav-item span,.logout-text{display:none;}.sidebar-logo{padding:20px;justify-content:center;}.sidebar-user{justify-content:center;padding:16px 0;}.nav-item{justify-content:center;padding:12px;gap:0;}.nav-badge{display:none;}.sidebar-bottom{padding:12px 8px;}.logout-btn{justify-content:center;padding:10px;}.topbar{padding:0 20px;}}
+
+@media(max-width:640px){
+  .layout{position:relative;margin-left:0;}
+  .sidebar{position:fixed;top:0;left:0;height:100%;width:260px!important;transform:translateX(-100%);z-index:95;}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar.mobile-open .sidebar-logo span,.sidebar.mobile-open .user-info,.sidebar.mobile-open .nav-item span,.sidebar.mobile-open .logout-text{display:block;}
+  .sidebar.mobile-open .sidebar-logo{padding:28px 24px 24px;justify-content:flex-start;}
+  .sidebar.mobile-open .sidebar-user{padding:20px 24px;justify-content:flex-start;}
+  .sidebar.mobile-open .nav-item{justify-content:flex-start;padding:11px 14px;gap:12px;}
+  .sidebar.mobile-open .nav-badge{display:block;}
+  .sidebar.mobile-open .logout-btn{justify-content:flex-start;padding:11px 14px;}
+  .hamburger{display:flex;}
+  .main{width:100%;position:relative;padding-top:60px;}
+  .content{padding:16px;overflow-y:auto;height:calc(100vh - 60px);}
+  .welcome-banner{flex-direction:column;align-items:flex-start;gap:16px;padding:18px;margin-bottom:18px;border-radius:12px;}
+  .welcome-text h2{font-size:1.3rem;margin-bottom:8px;}
+  .welcome-text p{font-size:0.9rem;}
+  .welcome-cta{width:100%;text-align:center;padding:10px 16px;font-size:0.85rem;}
+  .stats-row{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+  .stat-card{padding:14px;border-radius:10px;}
+  .stat-card .stat-label-top{font-size:10px;margin-bottom:6px;}
+  .stat-value{font-size:1.4rem;}
+  .stat-sub{font-size:0.8rem;}
+  .stat-icon{font-size:24px;}
+  .grid-2{grid-template-columns:1fr;gap:14px;margin-bottom:14px;}
+  .grid-3{grid-template-columns:1fr;gap:14px;margin-bottom:14px;}
+  .card{border-radius:10px;padding:16px;margin-bottom:0;}
+  .card-header{padding:12px 0 12px 0;margin-bottom:12px;}
+  .card-title{font-size:1.1rem;margin-bottom:8px;}
+  .card-body{padding:0;}
+  .table-scroll{font-size:0.85rem;}
+  .booking-table th,.booking-table td{padding:10px !important;font-size:0.8rem;}
+  .booking-table .car-name{font-size:0.9rem;font-weight:600;}
+  .booking-table .car-type{font-size:0.75rem;}
+  .actions-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .action-btn{padding:12px 8px;border-radius:8px;}
+  .action-icon{font-size:20px;margin-bottom:6px;}
+  .action-label{font-size:10px;}
+  .upcoming-card{border-radius:10px;}
+  .upcoming-img{height:100px;}
+  .upcoming-info{padding:10px;}
+  .upcoming-car{font-size:0.9rem;margin-bottom:4px;}
+  .upcoming-date{font-size:10px;}
+  .upcoming-days{font-size:10px;}
+  .points-big{font-size:2rem;}
+  .points-label{font-size:0.8rem;}
+  .loyalty-bar-wrap{margin:12px 0;}
+  .loyalty-labels{font-size:0.8rem;}
+  .btn{padding:10px 16px;font-size:0.85rem;border-radius:8px;}
+  .btn-primary{padding:10px 16px;}
+  .btn-outline{padding:10px 16px;}
+  .section-content{animation:slideIn 0.3s ease-out;}
+  input[type="checkbox"]{width:18px;height:18px;cursor:pointer;}
+  p{margin-bottom:12px;font-size:0.9rem;}
+  hr{margin:12px 0;}
+  .booking-table .hide-mobile{display:none;}
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    z-index: 90;
+  }
+  .mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .mobile-logo img {
+    height: 32px;
+    width: auto;
+  }
+  .mobile-logo span {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent-light), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+.mobile-header {
+  display: none;
+}
+</style>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="mobile-header">
+  <a href="index.html" class="mobile-logo">
+    <img src="./img/stackly-logo.webp" alt="Stackly Logo">
+    <span>DriveEase</span>
+  </a>
+</div>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="sidebar-logo">
+        <div class="logo-icon"><img src="./img/stackly-logo.webp" alt="Stackly Logo"></div>
+      </a>
+      <button class="sidebar-close" onclick="closeSidebar(); event.preventDefault();" aria-label="Close sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarInitial">AJ</div>
+      <div class="user-info">
+        <div class="user-info-name" id="sidebarName">Alex Johnson</div>
+        <div class="user-info-email" id="sidebarEmail">user@example.com</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="showSection(this, 'bookings')"><span class="nav-icon">🚗</span><span>Overview</span><span class="nav-badge">2</span></div>
+      <div class="nav-item" onclick="showSection(this, 'favourites')"><span class="nav-icon">⭐</span><span>Favourites</span></div>
+      <div class="nav-item" onclick="showSection(this, 'profile')"><span class="nav-icon">👤</span><span>Profile</span></div>
+      <div class="nav-item" onclick="showSection(this, 'loyalty')"><span class="nav-icon">🎁</span><span>Loyalty Points</span></div>
+      <div class="nav-item" onclick="showSection(this, 'notifications')"><span class="nav-icon">🔔</span><span>Notifications</span></div>
+      <div class="nav-item" onclick="showSection(this, 'settings')"><span class="nav-icon">⚙️</span><span>Settings</span></div>
+      <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logout()">
+          <span>🚪</span><span class="logout-text">Sign Out</span>
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="main">
+    <div class="content">
+      <div id="bookings-section" class="section-content">
+
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2>Admin Overview, <em id="welcomeName">Alex</em></h2>
+          <p>Monitor fleet performance, reservations, and team activity across the platform.</p>
+        </div>
+        <button class="welcome-cta" onclick="window.location.href='settings.html'">View Reports →</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon-row"><div class="stat-label-top">Active Reservations</div><div class="stat-icon">📅</div></div><div class="stat-value">42</div><div class="stat-sub">Today across all locations</div></div>
+        <div class="stat-card"><div class="stat-icon-row"><div class="stat-label-top">Fleet Availability</div><div class="stat-icon">🚘</div></div><div class="stat-value">89%</div><div class="stat-sub">Available right now</div></div>
+        <div class="stat-card"><div class="stat-icon-row"><div class="stat-label-top">Revenue Today</div><div class="stat-icon">💰</div></div><div class="stat-value">₹76.4K</div><div class="stat-sub">Bookings & add-ons</div></div>
+        <div class="stat-card"><div class="stat-icon-row"><div class="stat-label-top">Support Tickets</div><div class="stat-icon">🛎️</div></div><div class="stat-value">5</div><div class="stat-sub">Pending review</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Pending <em>Reservations</em></div><span class="card-link" onclick="window.location.href='my-bookings.html'">Review All →</span></div>
+          <div class="card-body" style="padding:0">
+            <div class="table-scroll">
+              <table class="booking-table" style="min-width:400px;padding:0 20px;">
+                <thead><tr><th style="padding:14px 20px 12px">Reservation</th><th style="padding:14px 20px 12px" class="hide-mobile">Customer</th><th style="padding:14px 20px 12px">Status</th><th style="padding:14px 20px 12px">Action</th></tr></thead>
+                <tbody>
+                  <tr><td style="padding:12px 20px"><div class="car-name">BMW M5</div><div class="car-type">Luxury fleet</div></td><td style="padding:12px 20px" class="hide-mobile">Priya Sharma</td><td style="padding:12px 20px"><span class="status-pill status-pending">Waiting</span></td><td style="padding:12px 20px"><span class="status-pill status-active">Approve</span></td></tr>
+                  <tr><td style="padding:12px 20px"><div class="car-name">Audi A8</div><div class="car-type">Premium fleet</div></td><td style="padding:12px 20px" class="hide-mobile">Rahul Desai</td><td style="padding:12px 20px"><span class="status-pill status-active">Confirmed</span></td><td style="padding:12px 20px"><span class="status-pill status-done">View</span></td></tr>
+                  <tr><td style="padding:12px 20px"><div class="car-name">Tesla Model S</div><div class="car-type">Electric fleet</div></td><td style="padding:12px 20px" class="hide-mobile">Arjun Patel</td><td style="padding:12px 20px"><span class="status-pill status-pending">Review</span></td><td style="padding:12px 20px"><span class="status-pill status-active">Assign</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Admin <em>Actions</em></div></div>
+          <div class="card-body">
+            <div class="actions-grid">
+              <div class="action-btn" onclick="window.location.href='cars.html'"><div class="action-icon">🚘</div><div class="action-label">Manage Fleet</div></div>
+              <div class="action-btn" onclick="window.location.href='profile.html'"><div class="action-icon">👥</div><div class="action-label">View Users</div></div>
+              <div class="action-btn" onclick="window.location.href='notifications.html'"><div class="action-icon">📊</div><div class="action-label">Sales Reports</div></div>
+              <div class="action-btn" onclick="window.location.href='settings.html'"><div class="action-icon">⚙️</div><div class="action-label">Pricing Rules</div></div>
+              <div class="action-btn" onclick="window.location.href='contact.html'"><div class="action-icon">🛎️</div><div class="action-label">Support Queue</div></div>
+              <div class="action-btn" onclick="window.location.href='settings.html'"><div class="action-icon">🔒</div><div class="action-label">System Settings</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header"><div class="card-title"><em>Fleet</em> Utilization</div></div>
+          <div class="card-body">
+            <div class="points-big">89%</div>
+            <div class="points-label">Vehicle uptime</div>
+            <div class="loyalty-bar-wrap">
+              <div class="loyalty-labels"><span>Unavailable</span><span>Ready</span></div>
+              <div class="loyalty-bar"><div class="loyalty-fill" style="width:89%"></div></div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray);line-height:1.6">Keep fleet utilization above 85% while maintaining peak availability.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Top <em>Vehicles</em></div></div>
+          <div class="card-body" style="padding:0">
+            <div class="upcoming-card" style="border:none;border-radius:0;">
+              <div class="upcoming-img"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=80" alt="Audi"></div>
+              <div class="upcoming-info">
+                <div class="upcoming-car">Audi A8 L</div>
+                <div class="upcoming-date">Most booked this week</div>
+                <div class="upcoming-days">Luxury segment demand highest</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Team <em>Alerts</em></div></div>
+          <div class="card-body">
+            <div class="points-big">4</div>
+            <div class="points-label">Open action items</div>
+            <p style="font-size:0.82rem;color:var(--gray);line-height:1.6">New driver requests, pending approvals, and urgent support tickets are waiting.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Favourites Section -->
+      <div id="favourites-section" class="section-content" style="display:none;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">My <em>Favourites</em></div></div>
+          <div class="card-body">
+            <p style="color: var(--gray); text-align: center; padding: 40px 20px;">No favourite cars saved yet. Browse and save your preferred vehicles!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Section -->
+      <div id="profile-section" class="section-content" style="display:none;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">My <em>Profile</em></div></div>
+          <div class="card-body">
+            <p><strong>Name:</strong> <span id="profileName">Admin User</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">admin@example.com</span></p>
+            <p><strong>Role:</strong> Administrator</p>
+            <p><strong>Member Since:</strong> January 2024</p>
+            <button class="btn btn-primary" style="margin-top: 20px;">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loyalty Points Section -->
+      <div id="loyalty-section" class="section-content" style="display:none;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Loyalty <em>Points</em></div></div>
+          <div class="card-body">
+            <div class="points-big">1,240</div>
+            <div class="points-label">Gold Member Points</div>
+            <div class="loyalty-bar-wrap">
+              <div class="loyalty-labels"><span>Gold</span><span>Platinum (2,000)</span></div>
+              <div class="loyalty-bar"><div class="loyalty-fill"></div></div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;margin-top:20px;">760 more points to reach Platinum and unlock free upgrades.</p>
+            <button class="btn btn-primary" style="margin-top: 20px;">Redeem Points</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Section -->
+      <div id="notifications-section" class="section-content" style="display:none;">
+        <div class="card">
+          <div class="card-header"><div class="card-title"><em>Notifications</em></div></div>
+          <div class="card-body">
+            <p style="color: var(--gray);">📢 <strong>System Alert:</strong> New driver verification requests pending review</p>
+            <hr style="margin: 15px 0; border-color: var(--border);">
+            <p style="color: var(--gray);">⚠️ <strong>Alert:</strong> 5 support tickets need attention</p>
+            <hr style="margin: 15px 0; border-color: var(--border);">
+            <p style="color: var(--gray);">✅ <strong>Update:</strong> Weekly analytics report is ready</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div id="settings-section" class="section-content" style="display:none;">
+        <div class="card">
+          <div class="card-header"><div class="card-title"><em>Settings</em></div></div>
+          <div class="card-body">
+            <p><strong>Email Notifications:</strong> <input type="checkbox" checked></p>
+            <p><strong>SMS Alerts:</strong> <input type="checkbox" checked></p>
+            <p><strong>Analytics Reports:</strong> <input type="checkbox" checked></p>
+            <p style="margin-top: 20px;"><strong>Privacy & Security:</strong></p>
+            <button class="btn btn-outline" style="margin-right: 10px;">Change Password</button>
+            <button class="btn btn-outline">Two-Factor Auth</button>
+            <hr style="margin: 20px 0; border-color: var(--border);">
+            <button class="btn" style="background: var(--red); color: white;">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const userStr = sessionStorage.getItem('apexdrive_user');
+if(!userStr) {
+  window.location.href = 'login.html';
+}
+
+const user = userStr ? JSON.parse(userStr) : null;
+
+function logout(){ sessionStorage.removeItem('apexdrive_user'); window.location.href='login.html'; }
+function showSection(element, section) {
+  console.log('showSection called with:', {element, section});
+  
+  // Get the nav-item element (in case we clicked a child)
+  let navElement = element;
+  if(!navElement.classList.contains('nav-item')) {
+    console.log('Finding closest nav-item...');
+    navElement = element.closest('.nav-item');
+  }
+  console.log('navElement:', navElement);
+  
+  // Hide all sections
+  const sections = document.querySelectorAll('.section-content');
+  console.log('Found sections:', sections.length);
+  for(let i = 0; i < sections.length; i++) {
+    sections[i].style.display = 'none';
+  }
+  
+  // Show selected section
+  const selectedSection = document.getElementById(section + '-section');
+  console.log('Looking for section:', section + '-section', 'found:', !!selectedSection);
+  if(selectedSection) {
+    selectedSection.style.display = 'block';
+    console.log('Displayed section:', section + '-section');
+  }
+  
+  // Update active nav item
+  const navItems = document.querySelectorAll('.nav-item');
+  for(let i = 0; i < navItems.length; i++) {
+    navItems[i].classList.remove('active');
+  }
+  
+  // Mark clicked nav item as active
+  if(navElement) {
+    navElement.classList.add('active');
+    console.log('Active class added');
+  }
+  
+  // Close sidebar on mobile
+  if(window.innerWidth <= 640) {
+    closeSidebar();
+  }
+}
+
+// NOW check role - functions must be defined first!
+if(user && user.role !== 'admin') {
+  window.location.href = 'user-dashboard.html';
+}
+
+if(user) {
+  const firstName = user.name.split(' ')[0];
+  const initials = user.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('welcomeName').textContent = firstName;
+  document.getElementById('sidebarName').textContent = user.name;
+  document.getElementById('sidebarInitial').textContent = initials;
+  const topbarInitial = document.getElementById('topbarInitial');
+  if(topbarInitial) topbarInitial.textContent = initials;
+  document.getElementById('sidebarEmail').textContent = user.email || '';
+  const profileName = document.getElementById('profileName');
+  const profileEmail = document.getElementById('profileEmail');
+  if (profileName) profileName.textContent = user.name;
+  if (profileEmail) profileEmail.textContent = user.email || '';
+}
+
+// ✅ FIXED: toggleSidebar and closeSidebar now also toggle hamburger icon
+function toggleSidebar(){
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const hamburger = document.getElementById('hamburger');
+  const isOpen = sidebar.classList.toggle('mobile-open');
+  overlay.classList.toggle('open', isOpen);
+  hamburger.classList.toggle('is-open', isOpen);
+}
+
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('is-open');
+}
+</script>
+</body>
+</html>
